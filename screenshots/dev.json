@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "HELIX — composting machine",
+      "hasCanvas": false,
+      "bodyTextLen": 30,
+      "bodyTextHash": "eb903a0127d92fff25c26836c9484b2e5b5d500a73481358f2fae2073bfe2637",
+      "bodyTextPrefix": "Preparing the HELIX prototype…",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/dev.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "HELIX — composting machine",
+      "hasCanvas": true,
+      "bodyTextLen": 698,
+      "bodyTextHash": "ed5eb2834c34b8480ccfb076928879e846b5576adc97b5a530ed23bedf2d34ad",
+      "bodyTextPrefix": "HELIX Composting machine Iso Front Side Drive Top Solid Ghost Op",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/dev-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/dev.json"
+}

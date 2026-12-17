@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>HELIX card</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js"
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      margin: 0;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: #141614;
+    }
+    canvas { display: block; width: 1200px; height: 630px; }
+    .lockup {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 146px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .name {
+      margin: 0;
+      font-family: "Liberation Sans Narrow", "Arial Narrow", sans-serif;
+      font-weight: 700;
+      font-size: 132px;
+      line-height: 0.82;
+      letter-spacing: 0.16em;
+      text-indent: 0.16em;
+      color: #141614;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div class="lockup">
+    <p class="name">HELIX</p>
+  </div>
+  <script type="module">
+    import * as THREE from "three";
+    import { RoomEnvironment } from "/node_modules/three/examples/jsm/environments/RoomEnvironment.js";
+
+    const canvas = document.getElementById("c");
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: false,
+      preserveDrawingBuffer: true,
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(1200, 630, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.96;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const env = pmrem.fromScene(new RoomEnvironment(), 0.045).texture;
+
+    const scene = new THREE.Scene();
+    scene.environment = env;
+    scene.environmentIntensity = 0.45;
+    scene.background = new THREE.Color("#141614");
+
+    const camera = new THREE.PerspectiveCamera(28, 1200 / 630, 0.05, 40);
+    camera.position.set(3.05, 1.52, 3.85);
+    camera.lookAt(0.04, 0.82, 0);
+
+    scene.add(new THREE.AmbientLight("#eceae4", 0.55));
+    scene.add(new THREE.HemisphereLight("#e4e0d8", "#3a3c38", 0.35));
+
+    const key = new THREE.DirectionalLight("#fff8f2", 1.55);
+    key.position.set(3.6, 6.2, 4.2);
+    key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048);
+    key.shadow.camera.near = 0.4;
+    key.shadow.camera.far = 16;
+    key.shadow.camera.left = -4;
+    key.shadow.camera.right = 4;
+    key.shadow.camera.top = 3.5;
+    key.shadow.camera.bottom = -3.5;
+    key.shadow.bias = -0.00035;
+    scene.add(key);
+
+    const fill = new THREE.DirectionalLight("#c8c4bc", 0.28);
+    fill.position.set(-4.2, 2.4, 1.6);
+    scene.add(fill);
+    const rim = new THREE.DirectionalLight("#eceae4", 0.35);
+    rim.position.set(-1.5, 3.4, -4.2);
+    scene.add(rim);
+
+    const panel = new THREE.MeshStandardMaterial({
+      color: "#b4b0a6", roughness: 0.62, metalness: 0.16, envMapIntensity: 0.45,
+    });
+    const panelDark = new THREE.MeshStandardMaterial({
+      color: "#a8a49b", roughness: 0.56, metalness: 0.18, envMapIntensity: 0.4,
+    });
+    const frameMat = new THREE.MeshStandardMaterial({
+      color: "#141614", roughness: 0.38, metalness: 0.62, envMapIntensity: 0.7,
+    });
+    const steel = new THREE.MeshStandardMaterial({
+      color: "#b4b8b2", roughness: 0.26, metalness: 0.88, envMapIntensity: 0.9,
+    });
+    const green = new THREE.MeshStandardMaterial({
+      color: "#3e8f58", roughness: 0.5, metalness: 0.06, envMapIntensity: 0.3,
+    });
+    const floorMat = new THREE.MeshStandardMaterial({
+      color: "#eceae4", roughness: 0.96, metalness: 0,
+    });
+    const seam = new THREE.MeshStandardMaterial({
+      color: "#2a2c28", roughness: 0.72, metalness: 0.08,
+    });
+
+    const machine = new THREE.Group();
+    function add(mesh) {
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      machine.add(mesh);
+      return mesh;
+    }
+    function box(w, h, d, mat, x, y, z) {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      mesh.position.set(x, y, z);
+      return add(mesh);
+    }
+
+    // Charcoal skid. Rails, two crossmembers, four feet.
+    const railY = 0.26;
+    const railT = 0.05;
+    box(2.28, railT, railT, frameMat, 0, railY, 0.42);
+    box(2.28, railT, railT, frameMat, 0, railY, -0.42);
+    box(railT, railT, 0.89, frameMat, -1.02, railY, 0);
+    box(railT, railT, 0.89, frameMat, 1.02, railY, 0);
+    for (const x of [-1.02, 1.02]) {
+      for (const z of [-0.42, 0.42]) {
+        box(0.046, 0.22, 0.046, frameMat, x, 0.11, z);
+        box(0.09, 0.022, 0.09, frameMat, x, 0.01, z);
+      }
+    }
+
+    // Lower housing, warm-gray powder coat.
+    box(2.08, 0.46, 1.02, panel, 0, 0.7, 0);
+    box(0.035, 0.44, 0.96, panelDark, -1.02, 0.7, 0);
+    box(0.035, 0.44, 0.96, panelDark, 1.02, 0.7, 0);
+    for (const x of [-0.5, 0.5]) {
+      box(0.01, 0.38, 0.012, seam, x, 0.68, 0.512);
+    }
+
+    // Horizontal drum shell sitting in the cradle.
+    const drum = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.48, 0.48, 2.02, 80, 1, false),
+      panel,
+    );
+    drum.rotation.z = Math.PI / 2;
+    drum.position.set(0, 1.02, 0);
+    add(drum);
+    for (const x of [-1.01, 1.01]) {
+      const plate = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.48, 0.48, 0.04, 72),
+        panelDark,
+      );
+      plate.rotation.z = Math.PI / 2;
+      plate.position.set(x, 1.02, 0);
+      add(plate);
+    }
+
+    // One painted stripe. Not a lamp.
+    box(1.28, 0.026, 0.012, green, -0.12, 0.8, 0.518);
+
+    // Manway on the crown.
+    box(0.4, 0.035, 0.26, panelDark, -0.22, 1.5, 0);
+    box(0.34, 0.016, 0.2, frameMat, -0.22, 1.522, 0);
+    box(0.1, 0.016, 0.02, steel, -0.22, 1.534, 0.12);
+
+    // Discharge chute, one piece, leaving the feed-opposite end low.
+    box(0.46, 0.1, 0.28, steel, 1.18, 0.46, 0);
+
+    // Feed collar.
+    box(0.12, 0.16, 0.12, steel, -1.12, 1.18, 0);
+
+    // Biofilter, quiet box on the far side.
+    box(0.46, 0.5, 0.26, panel, 0.38, 0.72, -0.66);
+    box(0.4, 0.025, 0.2, frameMat, 0.38, 0.98, -0.66);
+
+    scene.add(machine);
+
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(7.5, 64), floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const shadowCanvas = document.createElement("canvas");
+    shadowCanvas.width = 256;
+    shadowCanvas.height = 256;
+    const sctx = shadowCanvas.getContext("2d");
+    const g = sctx.createRadialGradient(128, 128, 24, 128, 128, 122);
+    g.addColorStop(0, "rgba(20,22,20,0.34)");
+    g.addColorStop(1, "rgba(20,22,20,0)");
+    sctx.fillStyle = g;
+    sctx.fillRect(0, 0, 256, 256);
+    const blob = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.2, 1.7),
+      new THREE.MeshBasicMaterial({
+        map: new THREE.CanvasTexture(shadowCanvas),
+        transparent: true,
+        depthWrite: false,
+      }),
+    );
+    blob.rotation.x = -Math.PI / 2;
+    blob.position.set(0.04, 0.003, 0);
+    scene.add(blob);
+
+    // Seamless cyclorama, no box corner.
+    const cyc = new THREE.Mesh(
+      new THREE.CylinderGeometry(6.4, 6.4, 5.2, 48, 1, true),
+      new THREE.MeshStandardMaterial({
+        color: "#141614",
+        roughness: 1,
+        metalness: 0,
+        side: THREE.BackSide,
+      }),
+    );
+    cyc.position.y = 1.8;
+    scene.add(cyc);
+
+    renderer.render(scene, camera);
+    document.body.dataset.ready = "1";
+  </script>
+</body>
+</html>
