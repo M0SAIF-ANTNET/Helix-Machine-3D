@@ -1,0 +1,39 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "HELIX — composting machine",
+      "hasCanvas": true,
+      "bodyTextLen": 738,
+      "bodyTextHash": "4bc59e0840dc238f1303f436b34236777e7e303dad4d2b40d260d163d21b033b",
+      "bodyTextPrefix": "HELIX Composting machine Preliminary concept not for fabrication",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "HELIX — composting machine",
+      "hasCanvas": true,
+      "bodyTextLen": 698,
+      "bodyTextHash": "ed5eb2834c34b8480ccfb076928879e846b5576adc97b5a530ed23bedf2d34ad",
+      "bodyTextPrefix": "HELIX Composting machine Iso Front Side Drive Top Solid Ghost Op",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [
+    "BRAND WARNING: this looks like a game/canvas app but src/lib/og/site.json is missing \"type\": \"x:game\". X uses og:type=x:game to present the unfurl as a game card — set it in /workspace/src/lib/og/site.json per /workspace/.grok/skills/og/SKILL.md. Do not invent x:type or overload twitter:card as the game signal.",
+    "BRAND WARNING: this looks like a game/canvas app but /workspace/public/x-banner.jpg is missing. Games need a 50:11 X feed card (1200×264 JPEG) at public/x-banner.jpg — open /workspace/.grok/skills/og/SKILL.md and finish the brand-asset pass."
+  ],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
